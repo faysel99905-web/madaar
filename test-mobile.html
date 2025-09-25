@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu Test - Madaar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header with mobile menu -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span>Madaar</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="index.html#events">Events</a></li>
+                    <li><a href="index.html#development">Development Center</a></li>
+                    <li><a href="index.html#membership">Membership</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="hero" style="padding-top: 120px;">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">MOBILE MENU TEST</h1>
+                <p class="hero-description">
+                    This page is to test if the mobile menu is working properly with the unified theme.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="testMobileMenu()">Test Mobile Menu Function</button>
+                    <button class="btn btn-secondary" onclick="showElements()">Show Elements Status</button>
+                    <button class="btn btn-primary" onclick="forceToggle()">Force Toggle Menu</button>
+                </div>
+            </div>
+        </div>
+        <div class="hero-background">
+            <div class="glow-oval"></div>
+            <div class="geometric-lines"></div>
+        </div>
+    </section>
+
+    <!-- Test Section -->
+    <section class="wallet-generator" style="padding: 80px 0;">
+        <div class="container">
+            <div class="generator-content">
+                <div class="generator-form">
+                    <h2 class="section-title">TEST INSTRUCTIONS</h2>
+                    <div class="form-group">
+                        <ol style="color: #FFFFFF; line-height: 2;">
+                            <li>Resize your browser window to be smaller than 768px width (mobile view)</li>
+                            <li>You should see a mobile menu toggle button in the top-right corner</li>
+                            <li>Click the button to open/close the mobile menu</li>
+                            <li>Check the browser console (F12) for debug messages</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card-preview">
+                    <div class="wallet-card" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <div class="card-header">
+                            <div class="logo">
+                                <span>Madaar</span>
+                            </div>
+                            <div class="card-type">TEST</div>
+                        </div>
+                        <div class="card-content">
+                            <div id="status" style="padding: 20px; text-align: center;">
+                                <h3 style="color: #FFFFFF; margin-bottom: 15px;">Status:</h3>
+                                <div id="status-content" style="color: #FFFFFF;">Click a test button to see status...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <span>Madaar</span>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#courses">Courses</a></li>
+                        <li><a href="index.html#events">Events</a></li>
+                        <li><a href="index.html#development">Development Center</a></li>
+                        <li><a href="index.html#membership">Membership</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-copyright">
+                    <p>&copy; 2025 Madaar-club.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Test functions
+        function testMobileMenu() {
+            console.log('=== TESTING MOBILE MENU ===');
+            const mobileToggle = document.querySelector('.mobile-menu-toggle');
+            const nav = document.querySelector('.nav');
+            
+            document.getElementById('status-content').innerHTML = `
+                <p><strong>Mobile Toggle:</strong> ${mobileToggle ? 'Found ✓' : 'Not Found ✗'}</p>
+                <p><strong>Nav:</strong> ${nav ? 'Found ✓' : 'Not Found ✗'}</p>
+                <p><strong>Window Width:</strong> ${window.innerWidth}px</p>
+                <p><strong>Is Mobile View:</strong> ${window.innerWidth <= 768 ? 'Yes' : 'No'}</p>
+                <p><strong>Toggle Display:</strong> ${mobileToggle ? getComputedStyle(mobileToggle).display : 'N/A'}</p>
+                <p><strong>Nav Display:</strong> ${nav ? getComputedStyle(nav).display : 'N/A'}</p>
+            `;
+        }
+
+        function showElements() {
+            const elements = document.querySelectorAll('*');
+            const statusDiv = document.getElementById('status-content');
+            
+            let html = '<h4>Page Elements:</h4>';
+            elements.forEach((el, index) => {
+                if (index < 20) { // Limit to first 20 elements
+                    html += `<p>${el.tagName.toLowerCase()}: ${el.className || 'no-class'}</p>`;
+                }
+            });
+            
+            statusDiv.innerHTML = html;
+        }
+
+        function forceToggle() {
+            const mobileToggle = document.querySelector('.mobile-menu-toggle');
+            if (mobileToggle) {
+                mobileToggle.classList.toggle('active');
+                console.log('Mobile toggle clicked programmatically');
+                document.getElementById('status-content').innerHTML = '<p>Mobile toggle clicked programmatically</p>';
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Mobile Menu Test Page Loaded');
+            testMobileMenu();
+        });
+    </script>
+</body>
+</html>

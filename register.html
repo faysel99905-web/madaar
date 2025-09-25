@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration - Madaar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .registration-section {
+            padding: 80px 20px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .registration-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .section-description {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: #a0a8b8;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .registration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .registration-form-container {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-title {
+            color: #FFFFFF;
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #FFFFFF;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #007BFF;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .form-group select option {
+            background: #1a1a2e;
+            color: #FFFFFF;
+            padding: 8px;
+        }
+        
+        .form-submit-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .btn-register {
+            background: #007BFF;
+            color: #FFFFFF;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            min-width: 200px;
+        }
+        
+        .btn-register:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+        }
+        
+        .btn-register:active {
+            transform: translateY(0);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: #007BFF;
+            color: #FFFFFF;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .event-details-container {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .event-details-card h3 {
+            color: #007BFF;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .event-info p {
+            margin-bottom: 1rem;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .event-info i {
+            color: #007BFF;
+            width: 20px;
+        }
+        
+        .registration-history {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .registration-history h3 {
+            color: #FFFFFF;
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .history-list {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .history-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .history-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .event-name {
+            color: #007BFF;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .registration-date {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .history-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .history-details p {
+            color: #FFFFFF;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .no-registrations {
+            text-align: center;
+            color: #a0a8b8;
+            padding: 3rem 2rem;
+        }
+        
+        .no-registrations i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .success-message {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #28a745;
+        }
+        
+        .success-message i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #28a745;
+        }
+        
+        .success-message h3 {
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+        
+        /* Universal responsive design */
+        @media (max-width: 768px) {
+            .registration-section {
+                padding: 60px 20px;
+            }
+            
+            .registration-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .registration-form-container,
+            .event-details-container,
+            .registration-history {
+                padding: 1.5rem;
+            }
+            
+            .btn-register {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .history-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .history-details {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .registration-section {
+                padding: 40px 15px;
+            }
+            
+            .registration-form-container,
+            .event-details-container,
+            .registration-history {
+                padding: 1.25rem;
+            }
+            
+            .form-group input,
+            .form-group select {
+                padding: 10px 14px;
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+            
+            .btn-register {
+                padding: 12px 24px;
+                font-size: 16px;
+            }
+        }
+        
+        /* Ensure form elements are always accessible */
+        .form-group input,
+        .form-group select,
+        .btn-register {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        
+        /* Fix for iOS Safari */
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="text"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            border-radius: 8px;
+        }
+        
+        /* Fix for Firefox */
+        .form-group select {
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.4-12.8z%22/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 12px auto;
+            padding-right: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="./IMAGES/logo1.png" alt="Madaar Logo" style="width: 40px; height: 40px;">
+                <span>Madaar</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="index.html#events">Events</a></li>
+                    <li><a href="index.html#development">Development Center</a></li>
+                    <li><a href="index.html#membership">Membership</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="language-toggle" id="languageToggle" title="Switch to Arabic">
+                E
+            </div>
+            <div class="theme-toggle" id="themeToggle" title="Toggle theme">
+                <span class="theme-icon">🌞</span>
+            </div>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Registration Section -->
+    <section class="registration-section">
+        <div class="registration-content">
+            <div class="section-header text-center">
+                <h1 class="section-title">EVENT REGISTRATION</h1>
+                <p class="section-description">
+                    Register for upcoming Madaar events and workshops. Join our community and enhance your skills!
+                </p>
+                <div class="hero-buttons" style="margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="generateWalletCard()" style="position: relative; overflow: hidden;">
+                        <i class="fas fa-wallet"></i>
+                        Generate My Card
+                    </button>
+                </div>
+            </div>
+
+            <div class="registration-grid">
+                <!-- Registration Form -->
+                <div class="registration-form-container">
+                    <h2 class="form-title">Register for Event</h2>
+                    <form id="registrationForm" name="registration" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                        <input type="hidden" name="form-name" value="registration" />
+                        <!-- <p class="hidden">
+                            <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+                        </p> -->
+                           
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number *</label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Enter your phone number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="universityId">University ID *</label>
+                            <input type="text" id="universityId" name="universityId" placeholder="Enter your university ID" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventType">Select Event *</label>
+                            <select id="eventType" name="eventType" required>
+                                <option value="">Select an Event</option>
+                                <!-- Events will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="major">Major/Field of Study</label>
+                            <select id="major" name="major">
+                                <option value="">Select Major</option>
+                                <!-- College of Computer and Systems Engineering -->
+                                <option value="Computer Systems Engineering">Computer Systems Engineering</option>
+                                <option value="Software Engineering">Software Engineering</option>
+                                <option value="Cyber Security Engineering">Cyber Security Engineering</option>
+                                <option value="Data Science and AI">Data Science and Artificial Intelligence</option>
+                                
+                                <!-- College of Engineering & Energy -->
+                                <option value="Bio-Resources and Agricultural Engineering">Bio-Resources and Agricultural Engineering</option>
+                                <option value="Biomedical and Instruments Engineering">Biomedical and Instruments Engineering</option>
+                                <option value="Energy Systems Engineering">Energy Systems Engineering</option>
+                                <option value="Environmental and Sustainability Engineering">Environmental and Sustainability Engineering</option>
+                                <option value="Material Science and Engineering">Material Science and Engineering</option>
+                                <option value="Robotics and Mechatronics Engineering">Robotics and Mechatronics Engineering</option>
+                                
+                                <!-- College of Business & Entrepreneurship -->
+                                <option value="Entrepreneurship and Innovation">Entrepreneurship and Innovation</option>
+                                <option value="Digital Marketing">Digital Marketing</option>
+                                <option value="Supply Chain and Logistics Management">Supply Chain and Logistics Management</option>
+                                
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-submit-container">
+                            <button type="submit" class="btn-register">
+                                <i class="fas fa-paper-plane"></i>
+                                Register for Event
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Event Details -->
+                <div class="event-details-container" id="eventDetails">
+                    <!-- Event details will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Registration History -->
+            <div class="registration-history" id="registrationHistory">
+                <!-- Registration history will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <img src="./IMAGES/logo1.png" alt="Madaar Logo" style="width: 32px; height: 32px;">
+                        <span>Madaar</span>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#courses">Courses</a></li>
+                        <li><a href="index.html#events">Events</a></li>
+                        <li><a href="index.html#development">Development Center</a></li>
+                        <li><a href="index.html#membership">Membership</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-copyright">
+                    <p>&copy; 2025 Madaar-club.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/language.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Event Registration System
+        class MadaarEventRegistration {
+            constructor() {
+                this.events = [
+                    {
+                        id: 'expo-workshop',
+                        name: 'Expo Workshop',
+                        date: 'December 2025',
+                        description: 'Join our comprehensive expo workshop covering the latest trends in technology and innovation.',
+                        capacity: 50,
+                        registered: 23,
+                        status: 'upcoming'
+                    },
+                    {
+                        id: 'data-science-ai',
+                        name: 'Data Science & Artificial Intelligence Workshop',
+                        date: 'October 7, 2025',
+                        description: 'Learn the fundamentals of data science and AI with hands-on projects and real-world applications.',
+                        capacity: 40,
+                        registered: 35,
+                        status: 'upcoming'
+                    },
+                    {
+                        id: 'idea-to-application',
+                        name: 'From Idea to Application Workshop',
+                        date: 'October 24, 2025',
+                        description: 'Transform your innovative ideas into practical applications through this comprehensive workshop.',
+                        capacity: 35,
+                        registered: 28,
+                        status: 'upcoming'
+                    },
+                    {
+                        id: 'innovest',
+                        name: 'Innovest',
+                        date: 'December 2025',
+                        description: 'Our flagship innovation and investment event showcasing student projects and startup ideas.',
+                        capacity: 100,
+                        registered: 67,
+                        status: 'upcoming'
+                    }
+                ];
+                
+                this.registrations = [];
+                this.init();
+            }
+            
+            init() {
+                this.populateEvents();
+                this.setupEventListeners();
+                this.loadRegistrationHistory();
+            }
+            
+            populateEvents() {
+                const eventSelect = document.getElementById('eventType');
+                if (!eventSelect) return;
+                
+                // Clear existing options except the first one
+                eventSelect.innerHTML = '<option value="">Select an Event</option>';
+                
+                // Add event options
+                this.events.forEach(event => {
+                    const option = document.createElement('option');
+                    option.value = event.id;
+                    option.textContent = `${event.name} - ${event.date}`;
+                    eventSelect.appendChild(option);
+                });
+                
+                // Add change event listener
+                eventSelect.addEventListener('change', (e) => {
+                    this.displayEventDetails(e.target.value);
+                });
+            }
+            
+            displayEventDetails(eventId) {
+                const eventDetailsContainer = document.getElementById('eventDetails');
+                if (!eventDetailsContainer) return;
+                
+                if (!eventId) {
+                    eventDetailsContainer.innerHTML = '<h3>Select an Event</h3><p>Choose an event from the dropdown to see details.</p>';
+                    return;
+                }
+                
+                const event = this.events.find(e => e.id === eventId);
+                if (!event) return;
+                
+                const availableSpots = event.capacity - event.registered;
+                const statusClass = availableSpots > 0 ? 'status-available' : 'status-full';
+                
+                eventDetailsContainer.innerHTML = `
+                    <h3>${event.name}</h3>
+                    <div class="event-info">
+                        <p><strong>Date:</strong> ${event.date}</p>
+                        <p><strong>Description:</strong> ${event.description}</p>
+                        <p><strong>Capacity:</strong> ${event.capacity} participants</p>
+                        <p><strong>Registered:</strong> ${event.registered} participants</p>
+                        <p><strong>Available Spots:</strong> <span class="${statusClass}">${availableSpots}</span></p>
+                        <p><strong>Status:</strong> <span class="status-${event.status}">${event.status.charAt(0).toUpperCase() + event.status.slice(1)}</span></p>
+                    </div>
+                `;
+            }
+            
+            setupEventListeners() {
+                const form = document.getElementById('registrationForm');
+                if (!form) return;
+                
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleRegistration();
+                });
+            }
+            
+            handleRegistration() {
+                const formData = new FormData(document.getElementById('registrationForm'));
+                const registration = {
+                    id: Date.now(),
+                    fullName: formData.get('fullName'),
+                    phoneNumber: formData.get('phoneNumber'),
+                    universityId: formData.get('universityId'),
+                    email: formData.get('email'),
+                    eventType: formData.get('eventType'),
+                    major: formData.get('major'),
+                    date: new Date().toLocaleDateString(),
+                    status: 'pending'
+                };
+                
+                // Validate event selection
+                if (!registration.eventType) {
+                    alert('Please select an event to register for.');
+                    return;
+                }
+                
+                // Check if event is full
+                const selectedEvent = this.events.find(e => e.id === registration.eventType);
+                if (selectedEvent && selectedEvent.registered >= selectedEvent.capacity) {
+                    alert('Sorry, this event is full. Please select another event.');
+                    return;
+                }
+                
+                // Check for duplicate registration
+                const isDuplicate = this.registrations.some(r => 
+                    r.email === registration.email && r.eventType === registration.eventType
+                );
+                
+                if (isDuplicate) {
+                    alert('You are already registered for this event.');
+                    return;
+                }
+                
+                // Add registration
+                this.registrations.push(registration);
+                
+                // Update event capacity
+                if (selectedEvent) {
+                    selectedEvent.registered++;
+                }
+                
+                // Update display
+                this.displayEventDetails(registration.eventType);
+                this.loadRegistrationHistory();
+                
+                // Show success message
+                this.showSuccessMessage(registration);
+                
+                // Reset form
+                document.getElementById('registrationForm').reset();
+            }
+            
+            showSuccessMessage(registration) {
+                const event = this.events.find(e => e.id === registration.eventType);
+                const message = `
+                    <div class="success-message">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Registration Successful!</h3>
+                        <p>You have successfully registered for <strong>${event ? event.name : 'the event'}</strong>.</p>
+                        <p>Registration ID: ${registration.id}</p>
+                        <p>We will send you a confirmation email shortly.</p>
+                    </div>
+                `;
+                
+                // Insert success message at the top of the form
+                const formContainer = document.querySelector('.registration-form-container');
+                if (formContainer) {
+                    formContainer.insertAdjacentHTML('afterbegin', message);
+                    
+                    // Remove message after 5 seconds
+                    setTimeout(() => {
+                        const successMsg = formContainer.querySelector('.success-message');
+                        if (successMsg) {
+                            successMsg.remove();
+                        }
+                    }, 5000);
+                }
+            }
+            
+            loadRegistrationHistory() {
+                const historyContainer = document.getElementById('registrationHistory');
+                if (!historyContainer) return;
+                
+                if (this.registrations.length === 0) {
+                    historyContainer.innerHTML = `
+                        <h3>Registration History</h3>
+                        <div class="no-registrations">
+                            <i class="fas fa-calendar-check"></i>
+                            <p>No registrations yet. Register for an event to see your history here.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let historyHTML = '<h3>Registration History</h3><div class="history-list">';
+                
+                this.registrations.forEach(registration => {
+                    const event = this.events.find(e => e.id === registration.eventType);
+                    historyHTML += `
+                        <div class="history-item">
+                            <div class="history-header">
+                                <span class="event-name">${event ? event.name : 'Unknown Event'}</span>
+                                <span class="registration-date">${registration.date}</span>
+                            </div>
+                            <div class="history-details">
+                                <p><strong>Name:</strong> ${registration.fullName}</p>
+                                <p><strong>Event:</strong> ${event ? event.name : 'Unknown Event'}</p>
+                                <p><strong>Status:</strong> <span class="status-pending">${registration.status.charAt(0).toUpperCase() + registration.status.slice(1)}</span></p>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                historyHTML += '</div>';
+                historyContainer.innerHTML = historyHTML;
+            }
+        }
+        
+        // Initialize the registration system when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            new MadaarEventRegistration();
+        });
+        
+        // Wallet Card Generation Function
+        function generateWalletCard() {
+            // Check if form is filled
+            const form = document.getElementById('registrationForm');
+            const formData = new FormData(form);
+            
+            const name = formData.get('fullName');
+            const id = formData.get('universityId');
+            const email = formData.get('email');
+            const major = formData.get('major');
+            
+            if (!name || !id || !email || !major) {
+                alert('Please fill out the registration form first before generating your wallet card.');
+                return;
+            }
+            
+            // Create wallet card data
+            const walletData = {
+                name: name,
+                universityId: id,
+                email: email,
+                major: major,
+                date: new Date().toLocaleDateString(),
+                cardType: 'MADAAR MEMBER'
+            };
+            
+            // Show success message
+            showWalletCardSuccess(walletData);
+            
+            // In a real implementation, you would:
+            // 1. Send data to server to generate .pkpass file
+            // 2. Download the wallet pass
+            // 3. Redirect to wallet card page
+        }
+        
+        function showWalletCardSuccess(data) {
+            const successMessage = `
+                <div class="success-message">
+                    <i class="fas fa-wallet"></i>
+                    <h3>Wallet Card Generated!</h3>
+                    <p>Your Madaar membership card has been created successfully.</p>
+                    <div style="margin: 1rem 0; padding: 1rem; background: rgba(0, 123, 255, 0.1); border-radius: 8px;">
+                        <p><strong>Name:</strong> ${data.name}</p>
+                        <p><strong>ID:</strong> ${data.universityId}</p>
+                        <p><strong>Major:</strong> ${data.major}</p>
+                        <p><strong>Date:</strong> ${data.date}</p>
+                    </div>
+                    <p>You can now add this card to your Apple Wallet app.</p>
+                </div>
+            `;
+            
+            // Insert success message at the top of the form
+            const formContainer = document.querySelector('.registration-form-container');
+            if (formContainer) {
+                formContainer.insertAdjacentHTML('afterbegin', successMessage);
+                
+                // Remove message after 8 seconds
+                setTimeout(() => {
+                    const successMsg = formContainer.querySelector('.success-message');
+                    if (successMsg) {
+                        successMsg.remove();
+                    }
+                }, 8000);
+            }
+        }
+    </script>
+</body>
+</html>

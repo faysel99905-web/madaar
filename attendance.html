@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management - Madaar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .attendance-section {
+            padding: 120px 0;
+            min-height: 100vh;
+            background: rgba(10, 10, 42, 0.4);
+        }
+        
+        .attendance-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .attendance-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .event-filter {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #007BFF;
+            background: transparent;
+            color: #007BFF;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .filter-btn.active {
+            background: #007BFF;
+            color: white;
+        }
+        
+        .filter-btn:hover {
+            background: #007BFF;
+            color: white;
+        }
+        
+        .attendance-table {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .attendance-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .attendance-table th {
+            background: rgba(0, 123, 255, 0.2);
+            color: #FFFFFF;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        .attendance-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+        }
+        
+        .attendance-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .attendance-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 5px;
+        }
+        
+        .attendance-btn.attended {
+            background: #28a745;
+            color: white;
+        }
+        
+        .attendance-btn.absent {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .attendance-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .attendance-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .summary-card {
+            background: rgba(0, 123, 255, 0.1);
+            border: 1px solid rgba(0, 123, 255, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .summary-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #007BFF;
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-label {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .event-filter {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .attendance-table {
+                font-size: 0.9rem;
+            }
+            
+            .attendance-table th,
+            .attendance-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="./IMAGES/Madaar-Logo-outlined.png" alt="Madaar Logo">
+                <span>Madaar</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="index.html#events">Events</a></li>
+                    <li><a href="index.html#development">Development Center</a></li>
+                    <li><a href="index.html#membership">Membership</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Attendance Section -->
+    <section class="attendance-section">
+        <div class="container">
+            <div class="attendance-content">
+                                 <div class="attendance-header">
+                     <h1 class="section-title">ATTENDANCE MANAGEMENT</h1>
+                     <p class="registration-description">
+                         Track and manage attendance for all events
+                     </p>
+                     <div style="margin-top: 1rem;">
+                         <a href="admin.html" class="btn btn-secondary" style="text-decoration: none; display: inline-block;">
+                             <i class="fas fa-arrow-left"></i>
+                             Back to Admin Panel
+                         </a>
+                     </div>
+                 </div>
+
+                <div class="attendance-summary" id="attendanceSummary">
+                    <!-- Summary will be populated by JavaScript -->
+                </div>
+
+                <div class="event-filter" id="eventFilter">
+                    <!-- Event filters will be populated by JavaScript -->
+                </div>
+
+                <div class="attendance-table" id="attendanceTable">
+                    <!-- Table will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <img src="./IMAGES/Madaar-Logo-outlined.png" alt="Madaar Logo">
+                        <span>Madaar</span>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#courses">Courses</a></li>
+                        <li><a href="index.html#events">Events</a></li>
+                        <li><a href="index.html#development">Development Center</a></li>
+                        <li><a href="index.html#membership">Membership</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-copyright">
+                    <p>&copy; 2025 Madaar-club.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="registration.js"></script>
+    <script>
+        let currentEventFilter = 'All Events';
+        
+        // Load attendance data
+        function loadAttendanceData() {
+            const registrations = JSON.parse(localStorage.getItem('madaarRegistrations') || '[]');
+            
+            // Update summary
+            const summaryContainer = document.getElementById('attendanceSummary');
+            const totalRegistrations = registrations.length;
+            const attended = registrations.filter(r => r.attendance === 'Attended').length;
+            const notAttended = registrations.filter(r => r.attendance === 'Not Attended').length;
+            const attendanceRate = totalRegistrations > 0 ? Math.round((attended / totalRegistrations) * 100) : 0;
+            
+            summaryContainer.innerHTML = `
+                <div class="summary-card">
+                    <div class="summary-number">${totalRegistrations}</div>
+                    <div class="summary-label">Total Registrations</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-number">${attended}</div>
+                    <div class="summary-label">Attended</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-number">${notAttended}</div>
+                    <div class="summary-label">Not Attended</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-number">${attendanceRate}%</div>
+                    <div class="summary-label">Attendance Rate</div>
+                </div>
+            `;
+
+            // Update event filters
+            const eventTypes = ['All Events', ...new Set(registrations.map(r => r.eventType))];
+            const filterContainer = document.getElementById('eventFilter');
+            filterContainer.innerHTML = eventTypes.map(eventType => `
+                <button class="filter-btn ${eventType === currentEventFilter ? 'active' : ''}" 
+                        onclick="filterByEvent('${eventType}')">
+                    ${eventType}
+                </button>
+            `).join('');
+
+            // Update table
+            updateAttendanceTable(registrations);
+        }
+
+        // Filter by event
+        function filterByEvent(eventType) {
+            currentEventFilter = eventType;
+            const registrations = JSON.parse(localStorage.getItem('madaarRegistrations') || '[]');
+            const filteredRegistrations = eventType === 'All Events' 
+                ? registrations 
+                : registrations.filter(r => r.eventType === eventType);
+            
+            updateAttendanceTable(filteredRegistrations);
+            loadAttendanceData(); // Refresh filters
+        }
+
+        // Update attendance table
+        function updateAttendanceTable(registrations) {
+            const tableContainer = document.getElementById('attendanceTable');
+            
+            if (registrations.length === 0) {
+                tableContainer.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #a0a8b8;">
+                        <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3>No registrations found</h3>
+                        <p>Registrations will appear here once users start registering for events.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>University ID</th>
+                            <th>Email</th>
+                            <th>Event</th>
+                            <th>Major</th>
+                            <th>Registration Date</th>
+                            <th>Attendance Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            registrations.forEach(reg => {
+                const attendanceColor = reg.attendance === 'Attended' ? '#28a745' : '#dc3545';
+                tableHTML += `
+                    <tr>
+                        <td>${reg.fullName}</td>
+                        <td>${reg.phoneNumber}</td>
+                        <td>${reg.universityId}</td>
+                        <td>${reg.email}</td>
+                        <td>${reg.eventType}</td>
+                        <td>${reg.major || 'Not specified'}</td>
+                        <td>${new Date(reg.registrationDate).toLocaleDateString()}</td>
+                        <td style="color: ${attendanceColor}; font-weight: bold;">${reg.attendance || 'Not Attended'}</td>
+                                                 <td>
+                             <button class="attendance-btn attended" onclick="markAttendanceLocal(${reg.id}, 'Attended')">
+                                 <i class="fas fa-check"></i> Attended
+                             </button>
+                             <button class="attendance-btn absent" onclick="markAttendanceLocal(${reg.id}, 'Not Attended')">
+                                 <i class="fas fa-times"></i> Absent
+                             </button>
+                         </td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+            tableContainer.innerHTML = tableHTML;
+        }
+
+                 // Enhanced mark attendance function
+         function markAttendanceLocal(registrationId, attendanceStatus) {
+             if (window.markAttendance(registrationId, attendanceStatus)) {
+                 // Show success message
+                 const successMsg = document.createElement('div');
+                 successMsg.style.cssText = `
+                     position: fixed;
+                     top: 20px;
+                     right: 20px;
+                     background: #28a745;
+                     color: white;
+                     padding: 15px 20px;
+                     border-radius: 8px;
+                     z-index: 1000;
+                     font-weight: 600;
+                     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                 `;
+                 successMsg.innerHTML = `<i class="fas fa-check"></i> Attendance marked as ${attendanceStatus}`;
+                 document.body.appendChild(successMsg);
+                 
+                 // Remove message after 3 seconds
+                 setTimeout(() => {
+                     document.body.removeChild(successMsg);
+                 }, 3000);
+                 
+                 loadAttendanceData(); // Refresh the display
+             } else {
+                 alert('Error marking attendance. Please try again.');
+             }
+         }
+
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAttendanceData();
+        });
+    </script>
+</body>
+</html>

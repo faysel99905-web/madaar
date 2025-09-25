@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Wallet ID Card - Madaar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="./IMAGES/logo1.png" alt="Madaar Logo" style="width: 40px; height: 40px;">
+                <span>Madaar</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="index.html#events">Events</a></li>
+                    <li><a href="index.html#development">Development Center</a></li>
+                    <li><a href="index.html#membership">Membership</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="theme-toggle" id="themeToggle" title="Toggle theme">
+                <span class="theme-icon">🌞</span>
+            </div>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">APPLE WALLET<br>ID CARD</h1>
+                <p class="hero-description">
+                    Generate your digital Madaar membership card for Apple Wallet. 
+                    Access your membership details instantly on your iPhone or Apple Watch.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToForm()">Generate Form</button>
+                    <button class="btn btn-secondary" onclick="showInstructions()">How to Use</button>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="hero-background"> -->
+            <div class="glow-oval"></div>
+            <div class="geometric-lines"></div>
+        </div>
+    </section>
+
+    <!-- Card Generator Section -->
+    <section class="wallet-generator">
+        <div class="container">
+            <h2 class="section-title text-center">GENERATE YOUR WALLET CARD</h2>
+            <div class="generator-content">
+                <div class="generator-form">
+                    <form id="walletForm">
+                        <div class="form-group">
+                            <input type="text" id="memberName" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="memberId" placeholder="University ID" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="memberEmail" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="memberMajor" required>
+                                <option value="">Select Major</option>
+                                <!-- College of Computer and Systems Engineering -->
+                                <option value="Computer Systems Engineering">Computer Systems Engineering</option>
+                                <option value="Software Engineering">Software Engineering</option>
+                                <option value="Cyber Security Engineering">Cyber Security Engineering</option>
+                                <option value="Data Science and AI">Data Science and Artificial Intelligence</option>
+                                
+                                <!-- College of Engineering & Energy -->
+                                <option value="Bio-Resources and Agricultural Engineering">Bio-Resources and Agricultural Engineering</option>
+                                <option value="Biomedical and Instruments Engineering">Biomedical and Instruments Engineering</option>
+                                <option value="Energy Systems Engineering">Energy Systems Engineering</option>
+                                <option value="Environmental and Sustainability Engineering">Environmental and Sustainability Engineering</option>
+                                <option value="Material Science and Engineering">Material Science and Engineering</option>
+                                <option value="Robotics and Mechatronics Engineering">Robotics and Mechatronics Engineering</option>
+                                
+                                <!-- College of Business & Entrepreneurship -->
+                                <option value="Entrepreneurship and Innovation">Entrepreneurship and Innovation</option>
+                                <option value="Digital Marketing">Digital Marketing</option>
+                                <option value="Supply Chain and Logistics Management">Supply Chain and Logistics Management</option>
+                                
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="display: block; margin: 20px auto 0 auto;">Generate Card</button>
+                    </form>
+                </div>
+                <div class="card-preview">
+                    <div class="wallet-card glass-theme" id="walletCardPreview" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+                        <div class="card-header">
+                            <div class="logo">
+                                <img src="./IMAGES/logo1.png" alt="Madaar Logo">
+                                <span>Madaar</span>
+                            </div>
+                            <div class="card-type">MEMBER</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="member-info">
+                                <p id="previewName">MEMBER NAME</p>
+                                <p id="previewId">University ID</p>
+                                <p id="previewMajor">Major</p>
+                            </div>
+                            <div class="qr-code">
+                                <div class="qr-placeholder" id="qrCode">
+                                    <i class="fas fa-qrcode"></i>
+                                </div>
+                            </div>
+                            <div class="membership-stats">
+                                <p>Member Since</p>
+                                <p class="stats-number" id="memberSince">2025</p>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <p>Scan to verify membership</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructions Section -->
+    <section class="instructions" id="instructionsSection" style="display: none;">
+        <div class="container">
+            <h2 class="section-title text-center">HOW TO ADD TO APPLE WALLET</h2>
+            <div class="instructions-grid">
+                <div class="instruction-step">
+                    <div class="step-number">1</div>
+                    <h3>Generate Your Card</h3>
+                    <p>Fill out the form above with your membership details and click "Generate Card"</p>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">2</div>
+                    <h3>Download the Pass</h3>
+                    <p>Click the download button to get your .pkpass file</p>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">3</div>
+                    <h3>Open in Wallet</h3>
+                    <p>Tap the downloaded file and it will automatically open in Apple Wallet</p>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">4</div>
+                    <h3>Add to Wallet</h3>
+                    <p>Tap "Add" to save your Madaar membership card to your Apple Wallet</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apple Wallet Specifications Section -->
+    <section class="wallet-specifications">
+        <div class="container">
+            <h2 class="section-title text-center">APPLE WALLET PASS SPECIFICATIONS</h2>
+            <div class="specs-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image Type</th>
+                            <th>Required Size (px)</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Icon.png</strong></td>
+                            <td>29×29 (1x), 58×58 (2x), 87×87 (3x)</td>
+                            <td>Mandatory, app icon shown in Wallet</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Logo.png</strong></td>
+                            <td>160×50 (1x), 320×100 (2x), 480×150 (3x)</td>
+                            <td>Brand logo at the top</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Background.png</strong></td>
+                            <td>180×220 (1x), 360×440 (2x), 540×660 (3x)</td>
+                            <td>Optional background</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strip.png</strong></td>
+                            <td>375×123 (2x), 1125×369 (3x)</td>
+                            <td>Used in event/store cards</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Thumbnail.png</strong></td>
+                            <td>90×90 (1x), 180×180 (2x), 270×270 (3x)</td>
+                            <td>Small image shown in notifications</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="wallet-features">
+        <div class="container">
+            <h2 class="section-title text-center">WALLET CARD FEATURES</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Always Accessible</h3>
+                    <p>Your membership card is always available on your iPhone or Apple Watch</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Private</h3>
+                    <p>Your membership data is encrypted and stored securely on your device</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync"></i>
+                    </div>
+                    <h3>Auto Updates</h3>
+                    <p>Card information updates automatically when your membership status changes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>Quick Verification</h3>
+                    <p>Show your card with a simple tap or scan the QR code for verification</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <img src="./IMAGES/logo1.png" alt="Madaar Logo">
+                        <span>Madaar</span>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#courses">Courses</a></li>
+                        <li><a href="index.html#events">Events</a></li>
+                        <li><a href="index.html#development">Development Center</a></li>
+                        <li><a href="index.html#membership">Membership</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-copyright">
+                    <p>&copy; 2025 Madaar-club.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="js/wallet-card.js"></script>
+    <script>
+        // Smooth scroll to form function
+        function scrollToForm() {
+            const formSection = document.querySelector('.wallet-generator');
+            if (formSection) {
+                formSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    </script>
+</body>
+</html>
